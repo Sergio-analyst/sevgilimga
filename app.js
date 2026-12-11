@@ -41,7 +41,7 @@ const petals = (() => {
   const c = $('#petals'), x = c.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
   let W, H, list = [], max = 13;
   const size = () => { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; };
-  size(); addEventListener('resize', size);
+  size(); addEventListener('resize', () => { if (innerWidth !== W || innerHeight > H) size(); });
   const sprite = (a, b, blur) => {
     const s = document.createElement('canvas'); s.width = s.height = 80;
     const k = s.getContext('2d'); if (blur) k.filter = `blur(${blur}px)`;
@@ -80,35 +80,42 @@ const petals = (() => {
 })();
 
 // ── Конверт ──
+['roses', 'peony', 'paper', 'flap', 'us'].forEach(n => { new Image().src = `img/${n}.jpg`; });
 if (g) {
-  g.set('.flap', { transformPerspective: 1100 });
+  g.set('.flap,.lining', { transformPerspective: 1100 });
   g.to('.silk', { scale: 1.08, duration: 16, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-  g.from('.env', { y: 60, rotation: -5, opacity: 0, duration: 1.5, ease: 'power3.out' });
-  g.from('.tip', { opacity: 0, delay: 1.2, duration: 1 });
+  g.from('.env', { y: 60, rotation: -5, opacity: 0, duration: 1.3, ease: 'power3.out' });
+  g.from('.tip', { opacity: 0, delay: 1, duration: .8 });
   g.to('.scene', { y: -8, duration: 2.8, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-  g.to('.seal', { scale: 1.05, duration: 1.1, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 1.5 });
+  g.to('.seal', { scale: 1.05, duration: 1.1, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 1.3 });
 }
 let opened = false;
 $('#env').onclick = () => {
   if (opened) return; opened = true;
   if (!g) return show(1);
-  const r = $('#env').getBoundingClientRect(), h = r.height;
-  g.killTweensOf('.seal');
+  g.killTweensOf('.env,.tip,.scene,.seal');
+  const h = $('#env').offsetHeight, mid = innerHeight / 2;
   window.tl = g.timeline()
-    .to('.seal', { scale: .9, duration: .16 })
-    .to('.seal', { scale: 1.06, duration: .3, ease: 'back.out(3)' })
+    // печать нажали, конверт выровнялся
+    .to('.seal', { scale: .92, duration: .14, ease: 'power2.out' }, 0)
+    .to('.seal', { scale: 1, duration: .3, ease: 'back.out(3)' }, .14)
     .to('.tip', { opacity: 0, duration: .3 }, 0)
-    .to('.env', { y: h * .26, duration: 1.3, ease: 'power2.inOut' }, .4)
-    .to('.flap', { rotationX: 180, duration: 1.3, ease: 'power2.inOut' }, .4)
-    .to('.fshade', { opacity: 0, duration: .5 }, .4)
-    .set('.flap', { zIndex: 0 }, 1.08)
-    .add(() => petals.burst(r.left + r.width / 2, r.top + h * .45), 1.05)
-    .to('.card', { y: -h * .62, duration: 1.2, ease: 'power3.inOut' }, 1.55)
-    .set('.card', { zIndex: 6 }, 2.76)
-    .to('.card', { y: -h * .26, scale: Math.max(innerWidth / r.width, innerHeight / h) * 1.4, duration: 1.2, ease: 'power3.inOut' }, 2.9)
-    .to('.card', { color: '#a44f6000', duration: .5 }, 2.9)
-    .to('.silk', { opacity: 0, duration: .8 }, 3.2)
-    .add(() => show(1), 4.05);
+    .to('.scene', { y: 0, duration: .4, ease: 'power2.out' }, 0)
+    .to('.env', { y: h * .3, rotation: 0, opacity: 1, duration: 1.2, ease: 'power2.inOut' }, .3)
+    // клапан: лицевая сторона встаёт на ребро, дальше видна подкладка
+    .to('.fshade', { opacity: 0, duration: .5 }, .45)
+    .to('.flap', { rotationX: 90, duration: .6, ease: 'power2.in' }, .45)
+    .set('.flap', { autoAlpha: 0 }, 1.05)
+    .fromTo('.lining', { rotationX: -90, visibility: 'visible' }, { rotationX: 0, duration: .7, ease: 'power2.out', immediateRender: false }, 1.05)
+    .add(() => petals.burst(innerWidth / 2, mid - h * .1), 1.1)
+    // письмо выезжает, конверт уходит вниз
+    .to('.card', { y: -h * .55, duration: 1.1, ease: 'power2.inOut' }, 1.5)
+    .to('.cast,.back,.lining,.pocket', { y: innerHeight * 1.1, duration: 1.1, ease: 'power2.in' }, 2.5)
+    .to('.card', { y: -h * .3, duration: 1.2, ease: 'power2.inOut' }, 2.5)
+    // письмо растворяется в бумагу страницы
+    .to('.card', { scale: 1.3, duration: .8, ease: 'power2.in' }, 4)
+    .to('#sheet', { opacity: 1, duration: .55, ease: 'power1.inOut' }, 4.25)
+    .add(() => show(1), 4.85);
 };
 
 // ── Шаги ──
@@ -119,6 +126,7 @@ function show(n) {
   const swap = () => {
     from.hidden = true; if (g) g.set(from, { clearProps: 'all' });
     cur = n; to.hidden = false; busy = false;
+    $('#flower').classList.toggle('on', n >= 5);
     $('#petals').style.zIndex = n >= 5 ? 50 : 0;
     petals.calm(n === 6 ? 22 : n === 5 ? 14 : n === 1 ? 9 : 4);
     if (n === 5) summary();
@@ -135,12 +143,12 @@ function show(n) {
       return;
     }
     const kids = [...to.children].filter(e => !e.matches('.sprig,fieldset,.bg')).concat([...to.querySelectorAll('.opt,legend')]);
-    g.fromTo(kids, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: .9, stagger: .08, ease: 'power3.out', clearProps: 'transform,opacity' });
+    g.fromTo(kids, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: .7, stagger: .05, ease: 'power2.out', clearProps: 'transform,opacity', overwrite: true });
     if (n === 1) g.fromTo('#s1 .name', { clipPath: 'inset(-20% 100% -20% 0%)' }, { clipPath: 'inset(-20% -10% -20% 0%)', duration: 1.6, ease: 'power1.inOut', delay: .2 });
     if (n === 2) {
       g.fromTo('.hero div', { scale: 1.2 }, { scale: 1, duration: 5, ease: 'power2.out' });
-      g.to('.rays', { rotation: 360, svgOrigin: '31 31', duration: 24, repeat: -1, ease: 'none', overwrite: true });
-      g.to('.star', { opacity: .15, duration: 1.2, yoyo: true, repeat: -1, stagger: .5, overwrite: true });
+      g.fromTo('.rays', { rotation: 0 }, { rotation: 360, svgOrigin: '31 31', duration: 24, repeat: -1, ease: 'none', overwrite: true });
+      g.fromTo('.star', { opacity: 1 }, { opacity: .15, duration: 1.2, yoyo: true, repeat: -1, stagger: .5, overwrite: true });
     }
     if (n === 5) g.fromTo('.stamp', { scale: 3, opacity: 0, rotation: -40 }, { scale: 1, opacity: 1, rotation: -10, duration: .55, delay: 1.15, ease: 'power4.in', onComplete() {
       const b = $('.stamp').getBoundingClientRect();
@@ -148,7 +156,7 @@ function show(n) {
       g.fromTo('.ticket', { y: 5 }, { y: 0, duration: .4, ease: 'elastic.out(1,.4)' });
     } });
   };
-  g && cur ? g.to(from, { opacity: 0, y: -24, duration: .35, ease: 'power2.in', onComplete: swap }) : swap();
+  g && cur ? g.to(from, { opacity: 0, duration: .3, ease: 'power2.in', onComplete: swap }) : swap();
 }
 $$('[data-back]').forEach(b => b.onclick = () => show(cur - 1));
 $$('[data-next]').forEach(b => b.onclick = () => show(cur + 1));
@@ -210,7 +218,6 @@ document.addEventListener('change', e => {
   $('#hint').textContent = a.length === 2 ? 'Ikkita tanlandi. Birini olib, almaştirsa böladi' : '';
   $('#s3 [data-next]').disabled = !a.length;
   $('#s4 [data-next]').disabled = !picked('food').length;
-  if (g && e.target.checked && e.target.closest('.opt')) g.fromTo(e.target.closest('.opt'), { scale: .95 }, { scale: 1, duration: .6, ease: 'elastic.out(1,.5)', clearProps: 'transform' });
 });
 const plan = () => ({ when: `${picked('day')[0]}, ${picked('time')[0]}`, act: picked('act').join(' va '), food: picked('food')[0] });
 const cap = t => t[0].toUpperCase() + t.slice(1);

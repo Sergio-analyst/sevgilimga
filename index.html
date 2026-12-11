@@ -31,8 +31,9 @@ button,a.go,label{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-a
 .scene{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:5vh}
 .env{--w:min(84vw,370px,62svh);width:var(--w);height:calc(var(--w)*1.24);position:relative;border:0;background:none;padding:0;display:block}
 .env>*{position:absolute}
+.env,.scene,.silk,.card,.pocket,.back,.cast{will-change:transform}
 .cast{inset:6% 3% -4%;background:#5c3038;filter:blur(26px);opacity:.42;transform:translateY(18px)}
-.back{inset:0;border-radius:5px;background:linear-gradient(#5c303822,#5c303800 45%),url(img/peony.jpg) center 20%/cover}
+.back{inset:0;border-radius:5px;background:linear-gradient(#5c303866,#5c303800 30%),linear-gradient(#d795a0b8,#d795a0b8),url(img/flap.jpg) 50% 45%/135%}
 .card{left:5%;right:5%;top:4%;bottom:4%;background:url(img/paper.jpg) center/420px;border-radius:3px;box-shadow:0 2px 10px #5c303840;text-align:center;padding-top:17%;font:400 clamp(40px,12vw,54px)/1.1 var(--script);color:var(--rose)}
 .card::before{content:"";position:absolute;inset:10px;border:1px solid #d9b0b1;border-radius:2px}
 .pocket{inset:0;filter:drop-shadow(0 -1px 3px #5c303833)}
@@ -41,20 +42,20 @@ button,a.go,label{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-a
 .pocket i+i{clip-path:polygon(100% 0,48% 55%,100% 100%);filter:brightness(.985)}
 .pocket span{position:absolute;inset:0;filter:drop-shadow(0 -2px 4px #5c30384a)}
 .pocket b{clip-path:polygon(0 100%,46% 51.5%,50% 50%,54% 51.5%,100% 100%)}
-.fshade{inset:0 0 auto;height:62%;filter:blur(9px);opacity:.5;transform:translateY(8px)}
+.fshade{inset:0 0 auto;height:62%;filter:blur(9px);opacity:.5;transform:translateY(8px);will-change:opacity}
 .fshade i{position:absolute;inset:0;background:#5c3038;clip-path:polygon(2% 0,98% 0,53% 96%,50% 99%,47% 96%)}
-.flap{inset:0 0 auto;height:62%;transform-origin:50% 0;transform-style:preserve-3d;z-index:4}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.face>i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 1.5%,54.5% 95%,52.5% 98%,50% 99%,47.5% 98%,45.5% 95%,0 1.5%);background:linear-gradient(#fff0,#5c303814),url(img/flap.jpg) 50% 45%/135%}
-.face.in{transform:rotateX(180deg)}
-.face.in>i{background:linear-gradient(#fff0 60%,#5c303855),url(img/peony.jpg) 50% 70%/120%;clip-path:polygon(50% 1%,52.5% 2%,54.5% 5%,100% 98.5%,100% 100%,0 100%,0 98.5%,45.5% 5%,47.5% 2%)}
-.seal{position:absolute;width:33%;left:33.5%;bottom:-16%;filter:drop-shadow(0 5px 6px #4a202a88) drop-shadow(0 1px 1px #4a202a88)}
+.flap{inset:0 0 auto;height:62%;transform-origin:50% 0;will-change:transform}
+.flap i{position:absolute;inset:0;clip-path:polygon(0 0,100% 0,100% 1.5%,54.5% 95%,52.5% 98%,50% 99%,47.5% 98%,45.5% 95%,0 1.5%);background:linear-gradient(#fff0,#5c303814),url(img/flap.jpg) 50% 45%/135%}
+.lining{left:0;right:0;bottom:calc(100% - 2px);height:62%;transform-origin:50% 100%;visibility:hidden;will-change:transform;background:linear-gradient(#fff0 60%,#5c303855),linear-gradient(#d795a0b8,#d795a0b8),url(img/flap.jpg) 50% 45%/135%;clip-path:polygon(50% 1%,52.5% 2%,54.5% 5%,100% 98.5%,100% 100%,0 100%,0 98.5%,45.5% 5%,47.5% 2%)}
+.seal{position:absolute;width:38%;left:31%;bottom:-19%;will-change:transform}
 .seal img{width:100%;display:block}
+#sheet{position:absolute;inset:0;opacity:0;pointer-events:none;background:var(--paper) url(img/paper.jpg) center top/450px}
+#flower{position:fixed;inset:0;opacity:0;transition:opacity 1s;pointer-events:none;background:linear-gradient(#fcf0eea8,#fcf0eea8),url(img/peony.jpg) 50% 0/auto 125%}
+#flower.on{opacity:1}
 .tip{position:absolute;left:0;right:0;bottom:max(5vh,26px);text-align:center;font-size:22px;color:#5a303a;text-shadow:0 0 12px #fff,0 0 5px #fff}
 
 .photo.wide{grid-column:1/-1;aspect-ratio:3/1.9}.wide img{object-position:50% 45%}
 #s6{justify-content:center;text-align:center;padding-bottom:60px}
-#s6 .bg{position:fixed;inset:0;background:linear-gradient(#fcf0eeb8,#fcf0eeb8),url(img/peony.jpg) 50% 0/auto 125%}
 #s6 h2{font:400 46px/1.25 var(--script);color:var(--rose)}
 #s6 h2 span{display:block}
 #s6 p{font-size:24px;line-height:1.35;max-width:340px;margin:22px auto 0}
@@ -79,7 +80,9 @@ main{z-index:1;max-width:520px;margin:auto;position:relative}
 .go{flex:1;min-height:58px;border:0;border-radius:29px;background:linear-gradient(#b4606f,#9c4557);color:#fff!important;font-size:21px;display:grid;place-items:center;text-decoration:none;box-shadow:0 8px 18px #8f4a5640,inset 0 1px #ffffff55}
 .go:disabled{background:#f0dcda;color:#8b5c66!important;box-shadow:none;cursor:default}
 .ghost{min-height:58px;padding:0 22px;border-radius:29px;border:1.5px solid #cf9da3;background:var(--paper);font-size:20px}
-#maybe{z-index:3;transition:transform .25s ease-out}
+#maybe{z-index:3;transition:transform .28s cubic-bezier(.3,1.4,.5,1);flex:0 0 152px;padding:0;touch-action:none}
+.go,.ghost,.opt{transition:scale .18s ease-out}
+.go:active:not(:disabled),.ghost:active,.opt:active:not(:has(:disabled)){scale:.965}
 .hero{height:31svh;min-height:190px;flex:none;margin:-34px -22px 24px;overflow:hidden;border-radius:0 0 50% 50%/0 0 46px 46px}
 .hero div{position:absolute;inset:0;background:url(img/roses.jpg) 60% 55%/cover}
 fieldset{border:0;padding:0;margin-top:20px}
@@ -100,18 +103,17 @@ legend{padding:0;margin-bottom:8px;color:var(--soft)}
 .plain svg.ico *{fill:none;stroke:var(--rose);stroke-width:1.6;stroke-linecap:round}
 .plain b{font-size:23px;font-weight:700}.plain small{display:block;font-size:17px;color:var(--soft)}
 .photo{aspect-ratio:3/3.9;background:#e9d2cf}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.86) brightness(1.04);transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .4s}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .35s}
 .opt:has(:checked) img{transform:scale(1.08)}
-.opt:has(:disabled) img{filter:grayscale(.7) brightness(1.1) opacity(.5)}
+.opt:has(:disabled) img{opacity:.42}
 .photo .cap{position:absolute;inset:auto 0 0;padding:54px 14px 12px;background:linear-gradient(#3c182200,#3c1822d9 75%);color:#fff;line-height:1.15}
 .photo b{display:block;font-size:22px;font-weight:700}.photo small{font-size:17px}
 .hint{min-height:28px;margin-top:12px;color:var(--soft);font-size:18px}
-#s5 .bg{position:fixed;inset:0;background:linear-gradient(#fcf0ee99,#fcf0ee99),url(img/peony.jpg) 50% 0/auto 125%;z-index:0}
 .ticket{background:url(img/paper.jpg) center/450px;border-radius:8px;padding:30px 26px 34px;box-shadow:0 18px 40px #6e3a4455;margin-bottom:40px;text-align:center}
 .ticket::before{content:"";position:absolute;inset:9px;border:1px solid #d9b0b1;border-radius:4px;pointer-events:none}
 .ticket h2{font:400 50px/1.15 var(--script);color:var(--rose)}
 dl{margin:12px 0 0}dt{color:var(--soft);font-size:18px;margin-top:12px}dd{margin:0;font-size:25px;font-weight:700;line-height:1.2}
-.stamp{position:absolute;width:104px;bottom:-46px;right:18px;filter:drop-shadow(0 5px 6px #4a202a80)}
+.stamp{position:absolute;width:122px;bottom:-56px;right:12px}
 .wish{display:block;margin-top:14px;font-weight:700}
 textarea{width:100%;min-height:76px;margin-top:6px;border:1px solid #dcb7b8;border-radius:16px;background:#fffaf7;padding:11px 14px;resize:vertical}
 textarea::placeholder{color:#93707a}
@@ -125,15 +127,17 @@ textarea::placeholder{color:#93707a}
 <section id="s0">
   <div class="silk"></div>
   <div class="scene"><button class="env" id="env" aria-label="Maktubni oçiş">
-    <span class="cast"></span><span class="back"></span>
+    <span class="cast"></span><span class="back"></span><span class="lining"></span>
     <span class="card" data-name></span>
     <span class="pocket"><i></i><i></i><span><b></b></span></span>
     <span class="fshade"><i></i></span>
-    <span class="flap"><span class="face"><i></i><span class="seal"><img src="img/seal.png" alt=""></span></span><span class="face in"><i></i></span></span>
+    <span class="flap"><i></i><span class="seal"><img src="img/seal.png" alt=""></span></span>
   </button></div>
   <p class="tip">Eng sevimli insonimga maktub</p>
+  <div id="sheet"></div>
 </section>
 
+<div id="flower"></div>
 <main>
 <section id="s1" class="step" hidden>
   <svg class="sprig tr" viewBox="0 0 190 190" aria-hidden="true"></svg>
@@ -174,7 +178,6 @@ textarea::placeholder{color:#93707a}
 </section>
 
 <section id="s5" class="step" hidden>
-  <div class="bg"></div>
   <div class="ticket"><h2 tabindex="-1">Uçraşuvimiz</h2><dl><dt>Qaçon</dt><dd id="rDay"></dd><dt>Nima qilamiz</dt><dd id="rAct"></dd><dt>Nima yeymiz</dt><dd id="rFood"></dd></dl><img class="stamp" src="img/seal.png" alt=""></div>
   <label class="wish">Yana bir istak<textarea id="wish" maxlength="300" placeholder="Masalan, gullar"></textarea></label>
   <div id="out" hidden></div><p class="hint" id="sent" role="status"></p>
@@ -182,13 +185,12 @@ textarea::placeholder{color:#93707a}
 </section>
 
 <section id="s6" class="step" hidden>
-  <div class="bg"></div>
   <svg class="lineheart" viewBox="0 0 150 130" aria-hidden="true"><path d="M75 118C22 80 8 52 18 29C29 6 62 5 75 36C88 5 121 6 132 29C142 52 128 80 75 118z"/></svg>
   <h2 tabindex="-1"><span>Sen mening sevgimsan,</span><span>hayotimsan,</span><span>butun olamimsan</span></h2>
   <p>Yonimda borligingga har kuni şukr qilaman. Seni juda-juda sevaman.</p>
   <p class="sign">Umr yöldoşing</p>
 </section>
 </main>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
